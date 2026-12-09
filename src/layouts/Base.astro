@@ -68,6 +68,7 @@ const gh = 'https://github.com/agentux-os';
         </a>
         <nav class="site-nav" aria-label="Main">
           <a href="/#how" class="hide-sm">How it works</a>
+          <a href="/sonar/" class="hide-sm" aria-current={path === '/sonar/' ? 'page' : undefined}>Sonar</a>
           <a href="/#docs" class="hide-sm">Docs</a>
           <a href={`${gh}`}>GitHub</a>
           <a href="/download/" class="nav-cta" aria-current={path === '/download/' ? 'page' : undefined}>Download</a>
@@ -104,6 +105,7 @@ const gh = 'https://github.com/agentux-os';
           <h2 class="footer-h">Project</h2>
           <ul>
             <li><a href="/download/">Download</a></li>
+            <li><a href="/sonar/">AgentUX Sonar</a></li>
             <li><a href={`${gh}/agentux/blob/main/docs/getting-started.md`}>Getting started</a></li>
             <li><a href={`${gh}/agentux/tree/main/docs/adr`}>Design decisions</a></li>
             <li><a href={`${gh}/agentux-os/releases`}>Releases</a></li>
