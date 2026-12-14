@@ -124,10 +124,10 @@ import Base from '../layouts/Base.astro';
         <article class="tier-card tier-card-featured">
           <div class="tier-head">
             <h3>Full Audit + CBOM + Auto-Fix Playbook</h3>
-            <span class="tier-badge tier-badge-accent">Full Dossier</span>
+            <span class="tier-badge tier-badge-accent">$49 / report · Ed25519 unlock</span>
           </div>
           <p class="tier-desc">
-            End-to-end cryptographic inventory, compliance mapping, and automated remediation.
+            End-to-end cryptographic inventory, compliance mapping, and automated remediation — unlocked via Stripe or self-hosted billing.
           </p>
           <ul class="tier-list">
             <li>Everything in Executive Snapshot, unlocked in full</li>
@@ -137,7 +137,7 @@ import Base from '../layouts/Base.astro';
             <li>Executable Auto-Fix Playbook wired for <code>aux</code> &amp; AgentUX Core</li>
           </ul>
           <div class="tier-cta">
-            <a class="btn btn-primary" href="#quickstart">Unlock with aux sonar</a>
+            <a class="btn btn-primary" href="#quickstart">Run &amp; unlock in Command</a>
           </div>
         </article>
       </div>
@@ -160,14 +160,15 @@ import Base from '../layouts/Base.astro';
         </ol>
         <div class="yaml">
           <p class="yaml-cap"><code>aux sonar</code> CLI workflow</p>
-          <pre><code><span class="c"># Run an Executive Snapshot audit on the current repo</span>
-aux sonar scan .
+          <pre><code><span class="c"># Scan repository, live TLS/PQC endpoint, and Trivy report into an Executive Snapshot</span>
+aux sonar . --tls-target api.example.com:443 --trivy trivy.json --mode teaser --out ./sonar-report
 
-<span class="c"># Open the live radial radar &amp; replay scrubber</span>
-aux sonar radar --replay
+<span class="c"># Publish the teaser &amp; CBOM to an AgentUX Command run (HTTP 402 until unlocked)</span>
+node packages/sonar-audit/cli.mjs . --publish-url https://command.example.invalid --org-id acme --run-id run-1
 
-<span class="c"># Export the full CBOM, NIST FIPS 203/204 matrix &amp; Auto-Fix Playbook</span>
-aux sonar report --format full --out ./sonar-audit/</code></pre>
+<span class="c"># Unlock the full dossier via Stripe Checkout (sonar-billing) or Ed25519 token</span>
+curl -X POST https://command.example.invalid/v1/organizations/acme/runs/run-1/sonar-report/unlock \
+  -H "Content-Type: application/json" -d '&#123;"unlockToken":"&lt;ed25519-jwt&gt;"&#125;'</code></pre>
         </div>
       </div>
     </div>
